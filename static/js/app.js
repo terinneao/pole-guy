@@ -16,8 +16,8 @@ document.addEventListener("DOMContentLoaded", async function () {
         guy_wire_spec: {
             size_sqmm: 95.0,
             name: "95 sq.mm Galvanized Steel Strand",
-            rts_kg: 8528.0, // High Strength default
-            unit_weight_kg_m: 0.764,
+            rts_kg: 6322.0, // High Strength default
+            unit_weight_kg_m: 0.74,
             required_sf: 2.0
         },
         calculation_method: "elastic",
@@ -373,11 +373,11 @@ document.addEventListener("DOMContentLoaded", async function () {
         95: {
             size_sqmm: 95.0,
             name: "95 sq.mm Galvanized Steel Strand",
-            area_label: "95 sq.mm (7/4.15 mm)",
+            area_label: "95 sq.mm (19/2.50 mm)",
             badge_label: "95 sq.mm",
-            unit_weight_kg_m: 0.764,
+            unit_weight_kg_m: 0.74,
             rts_options: [
-                { value: 8528, label: "High Strength (8,528 kg / 83.6 kN)", default: true },
+                { value: 6322, label: "High Strength (6,322 kg / 62.0 kN)", default: true },
                 { value: 11600, label: "Extra High Strength (11,600 kg / 113.8 kN)" },
                 { value: "custom", label: "Custom RTS (kg)..." }
             ]
@@ -533,7 +533,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         if (guyRtsSelect && customRtsInput) {
             guyRtsSelect.addEventListener("change", (e) => {
                 const curSize = appState.guy_wire_spec.size_sqmm || 95;
-                const defVal = curSize === 50 ? 3355 : (curSize === 35 ? 2330 : (curSize === 25 ? 1647 : 8528));
+                const defVal = curSize === 50 ? 3355 : (curSize === 35 ? 2330 : (curSize === 25 ? 1647 : 6322));
                 if (e.target.value === "custom") {
                     customRtsInput.classList.remove("hidden");
                     appState.guy_wire_spec.rts_kg = parseFloat(customRtsInput.value) || defVal;
@@ -548,7 +548,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
             customRtsInput.addEventListener("input", (e) => {
                 const curSize = appState.guy_wire_spec.size_sqmm || 95;
-                const defVal = curSize === 50 ? 3355 : (curSize === 35 ? 2330 : (curSize === 25 ? 1647 : 8528));
+                const defVal = curSize === 50 ? 3355 : (curSize === 35 ? 2330 : (curSize === 25 ? 1647 : 6322));
                 appState.guy_wire_spec.rts_kg = parseFloat(e.target.value) || defVal;
                 runCalculation();
             });
@@ -785,8 +785,8 @@ document.addEventListener("DOMContentLoaded", async function () {
                 } else if (val === "GSW-95") {
                     appState.overhead_ground_wire.code = "GSW-95";
                     appState.overhead_ground_wire.name = "95 sq.mm Galvanized Steel Strand";
-                    appState.overhead_ground_wire.weight_kg_per_m = 0.764;
-                    appState.overhead_ground_wire.breaking_strength_kg = 8528.0;
+                    appState.overhead_ground_wire.weight_kg_per_m = 0.74;
+                    appState.overhead_ground_wire.breaking_strength_kg = 6322.0;
                     appState.overhead_ground_wire.overall_diameter_mm = 12.5;
                 } else if (val === "ACSR-50") {
                     appState.overhead_ground_wire.code = "ACSR-50";

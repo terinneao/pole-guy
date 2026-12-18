@@ -17,7 +17,7 @@ window.PoleGuyCalculator = {
             25: { name: "25 sq.mm Galvanized Steel Strand", weight: 0.192, rts: 1647.0 },
             35: { name: "35 sq.mm Galvanized Steel Strand", weight: 0.272, rts: 2330.0 },
             50: { name: "50 sq.mm Galvanized Steel Strand", weight: 0.392, rts: 3355.0 },
-            95: { name: "95 sq.mm Galvanized Steel Strand", weight: 0.764, rts: 8528.0 }
+            95: { name: "95 sq.mm Galvanized Steel Strand", weight: 0.74, rts: 6322.0 }
         };
 
         const guySpec = state.guy_wire_spec || {};
@@ -148,7 +148,7 @@ window.PoleGuyCalculator = {
             "GSW-25": { name: "25 sq.mm Galvanized Steel Strand", weight: 0.192, rts: 1647.0, diam: 6.3 },
             "GSW-35": { name: "35 sq.mm Galvanized Steel Strand", weight: 0.272, rts: 2330.0, diam: 7.5 },
             "GSW-50": { name: "50 sq.mm Galvanized Steel Strand", weight: 0.392, rts: 3355.0, diam: 9.0 },
-            "GSW-95": { name: "95 sq.mm Galvanized Steel Strand", weight: 0.764, rts: 8528.0, diam: 12.5 },
+            "GSW-95": { name: "95 sq.mm Galvanized Steel Strand", weight: 0.74, rts: 6322.0, diam: 12.5 },
             "ACSR-50": { name: "ACSR 50 sq.mm", weight: 0.187, rts: 1480.0, diam: 9.6 }
         };
         const ohgwCode = rawOhgw.code || "GSW-35";

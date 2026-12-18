@@ -164,8 +164,8 @@ def api_default_scenario():
             "guy_wire_spec": {
                 "name": "95 sq.mm Galvanized Steel Strand",
                 "size_sqmm": 95.0,
-                "rts_kg": 8528.0,  # High Strength grade (PEA/TIS 404)
-                "unit_weight_kg_m": 0.764,
+                "rts_kg": 6322.0,  # 62.0 kN (62,000 N), 19/2.50 mm
+                "unit_weight_kg_m": 0.74,
                 "required_sf": 2.0
             },
             "calculation_method": "elastic",

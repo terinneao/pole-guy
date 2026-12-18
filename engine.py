@@ -42,11 +42,11 @@ STANDARD_GUY_SPECS = {
     95: {
         "size_sqmm": 95.0,
         "name": "95 sq.mm Galvanized Steel Strand",
-        "standard": "PEA / TIS 404 / ASTM A475 (7/4.15 mm)",
-        "unit_weight_kg_m": 0.764,
-        "default_rts_kg": 8528.0,  # 83.6 kN (High Strength Grade)
+        "standard": "PEA / TIS 404 / ASTM A475 (19/2.50 mm)",
+        "unit_weight_kg_m": 0.74,
+        "default_rts_kg": 6322.0,  # 62.0 kN (62,000 N)
         "rts_options": [
-            {"label": "High Strength HS (8,528 kg / 83.6 kN)", "value": 8528.0},
+            {"label": "High Strength HS (6,322 kg / 62.0 kN)", "value": 6322.0},
             {"label": "Extra High Strength EHS (11,600 kg / 113.8 kN)", "value": 11600.0}
         ]
     }
@@ -87,10 +87,10 @@ STANDARD_OHGW_SPECS = {
         "code": "GSW-95",
         "name": "95 sq.mm Galvanized Steel Strand",
         "size_sqmm": 95.0,
-        "strand": "7/4.15 mm",
+        "strand": "19/2.50 mm",
         "diameter_mm": 12.50,
-        "weight_kg_per_m": 0.764,
-        "breaking_strength_kg": 8528.0,  # 83.60 kN (PEA / TIS 404)
+        "weight_kg_per_m": 0.74,
+        "breaking_strength_kg": 6322.0,  # 62.0 kN (62,000 N)
         "standard": "PEA / TIS 404"
     },
     "ACSR-50": {

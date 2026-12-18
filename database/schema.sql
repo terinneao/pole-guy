@@ -21,7 +21,7 @@ CREATE TABLE IF NOT EXISTS calculation_scenarios (
     pole_embedment_m REAL NOT NULL DEFAULT 2.8,
     pole_weight_kg REAL NOT NULL DEFAULT 3500.0,
     anchor_distance_m REAL NOT NULL DEFAULT 12.0,
-    guy_rts_kg REAL NOT NULL DEFAULT 8528.0,
+    guy_rts_kg REAL NOT NULL DEFAULT 6322.0,
     calculation_method TEXT NOT NULL DEFAULT 'elastic',
     config_json TEXT NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP

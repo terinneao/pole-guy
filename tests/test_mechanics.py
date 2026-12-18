@@ -20,8 +20,8 @@ class TestPoleGuyMechanics(unittest.TestCase):
                 "distance_m": 8.0
             },
             "guy_wire_spec": {
-                "rts_kg": 8528.0, # 95 sq.mm steel strand
-                "unit_weight_kg_m": 0.764,
+                "rts_kg": 6322.0, # 95 sq.mm steel strand
+                "unit_weight_kg_m": 0.74,
                 "required_sf": 2.0
             },
             "calculation_method": "elastic",
@@ -107,7 +107,7 @@ class TestPoleGuyMechanics(unittest.TestCase):
     def test_guy_wire_tension_and_safety_factors(self):
         res = calculate_pole_guy_system(self.sample_input)
         
-        # Guy wire RTS = 8528 kg
+        # Guy wire RTS = 6322 kg
         for g in res["guy_wires"]:
             self.assertTrue(g["enabled"])
             self.assertGreater(g["tension_kg"], 0.0)
@@ -119,7 +119,7 @@ class TestPoleGuyMechanics(unittest.TestCase):
             self.assertAlmostEqual(g["vertical_force_kg"], round(expected_tv, 2), delta=0.5)
             
             # Verify Safety Factor = RTS / T
-            expected_sf = 8528.0 / g["tension_kg"]
+            expected_sf = 6322.0 / g["tension_kg"]
             self.assertAlmostEqual(g["safety_factor"], round(expected_sf, 2), places=1)
 
     def test_anchor_reaction_resultant(self):
@@ -190,7 +190,7 @@ class TestPoleGuyMechanics(unittest.TestCase):
         preset_22m = {
             "pole": {"height_m": 22.0, "embedment_m": 2.8, "weight_kg": 3500.0},
             "anchor": {"distance_m": 12.0},
-            "guy_wire_spec": {"rts_kg": 8528.0, "unit_weight_kg_m": 0.764, "required_sf": 2.0},
+            "guy_wire_spec": {"rts_kg": 6322.0, "unit_weight_kg_m": 0.74, "required_sf": 2.0},
             "calculation_method": "elastic",
             "conductors": [
                 {"level": 1, "enabled": True, "height_m": 18.5, "code": "SAC-185", "weight_kg_per_m": 0.71, "breaking_strength_kg": 3120.0, "span_m": 50.0, "sag_m": 0.60, "tension_mode": "sag_span", "num_conductors": 1},
@@ -293,8 +293,8 @@ class TestPoleGuyMechanics(unittest.TestCase):
 
         # Total guy dead weight should reflect 0.392 kg/m
         res_95 = calculate_pole_guy_system(self.sample_input)
-        # Unit weight ratio: 0.392 / 0.764 ~= 0.513
-        expected_weight_ratio = 0.392 / 0.764
+        # Unit weight ratio: 0.392 / 0.74 ~= 0.530
+        expected_weight_ratio = 0.392 / 0.74
         self.assertAlmostEqual(
             res_50["summary"]["total_guy_weight_kg"] / res_95["summary"]["total_guy_weight_kg"],
             expected_weight_ratio,
@@ -440,7 +440,7 @@ class TestPoleGuyMechanics(unittest.TestCase):
         scenario = {
             "pole": {"height_m": 22.0, "embedment_m": 2.8, "weight_kg": 3500.0},
             "anchor": {"distance_m": 12.0},
-            "guy_wire_spec": {"size_sqmm": 95.0, "rts_kg": 8528.0, "unit_weight_kg_m": 0.764, "required_sf": 2.0},
+            "guy_wire_spec": {"size_sqmm": 95.0, "rts_kg": 6322.0, "unit_weight_kg_m": 0.74, "required_sf": 2.0},
             "conductors": [
                 {
                     "level": 1,
@@ -486,7 +486,7 @@ class TestPoleGuyMechanics(unittest.TestCase):
         scenario = {
             "pole": {"height_m": 22.0, "embedment_m": 2.8, "weight_kg": 3500.0},
             "anchor": {"distance_m": 12.0},
-            "guy_wire_spec": {"size_sqmm": 95.0, "rts_kg": 8528.0, "unit_weight_kg_m": 0.764, "required_sf": 2.0},
+            "guy_wire_spec": {"size_sqmm": 95.0, "rts_kg": 6322.0, "unit_weight_kg_m": 0.74, "required_sf": 2.0},
             "conductors": [
                 {
                     "level": 1,
@@ -523,7 +523,7 @@ class TestPoleGuyMechanics(unittest.TestCase):
         scenario = {
             "pole": {"height_m": 22.0, "embedment_m": 2.8, "weight_kg": 3500.0},
             "anchor": {"distance_m": 12.0},
-            "guy_wire_spec": {"size_sqmm": 95.0, "rts_kg": 8528.0, "unit_weight_kg_m": 0.764, "required_sf": 2.0},
+            "guy_wire_spec": {"size_sqmm": 95.0, "rts_kg": 6322.0, "unit_weight_kg_m": 0.74, "required_sf": 2.0},
             "conductors": [
                 {
                     "level": 1,
@@ -597,7 +597,7 @@ class TestPoleGuyMechanics(unittest.TestCase):
         
         # Verify sizes and RTS are populated per level
         self.assertEqual(guys[0]["size_sqmm"], 95.0)
-        self.assertEqual(guys[0]["rts_kg"], 8528.0)
+        self.assertEqual(guys[0]["rts_kg"], 6322.0)
         self.assertEqual(guys[1]["size_sqmm"], 50.0)
         self.assertEqual(guys[1]["rts_kg"], 3355.0)
         self.assertEqual(guys[2]["size_sqmm"], 35.0)
@@ -646,7 +646,7 @@ class TestPoleGuyMechanics(unittest.TestCase):
             self.assertEqual(res["guy_wires"][0]["size_sqmm"], 50.0)
             self.assertEqual(res["guy_wires"][0]["rts_kg"], 3355.0)
             self.assertEqual(res["guy_wires"][1]["size_sqmm"], 95.0)
-            self.assertEqual(res["guy_wires"][1]["rts_kg"], 8528.0)
+            self.assertEqual(res["guy_wires"][1]["rts_kg"], 6322.0)
             self.assertAlmostEqual(res["pole_base"]["moment_balance_pct"], 100.0, places=1)
 
     def test_default_wind_pressure_40_kg_m2(self):
@@ -682,7 +682,7 @@ class TestPoleGuyMechanics(unittest.TestCase):
         scenario = {
             "pole": {"height_m": 22.0, "embedment_m": 2.8, "weight_kg": 3500.0},
             "anchor": {"distance_m": 12.0},
-            "guy_wire_spec": {"size_sqmm": 95.0, "rts_kg": 8528.0, "unit_weight_kg_m": 0.764, "required_sf": 2.0},
+            "guy_wire_spec": {"size_sqmm": 95.0, "rts_kg": 6322.0, "unit_weight_kg_m": 0.74, "required_sf": 2.0},
             "overhead_ground_wire": {
                 "enabled": True,
                 "code": "GSW-35",
@@ -786,8 +786,8 @@ class TestPoleGuyMechanics(unittest.TestCase):
             },
             "guy_wire_spec": {
                 "size_sqmm": 95.0,
-                "rts_kg": 8528.0,
-                "unit_weight_kg_m": 0.764,
+                "rts_kg": 6322.0,
+                "unit_weight_kg_m": 0.74,
                 "required_sf": 2.0
             },
             "calculation_method": "elastic",
@@ -858,8 +858,8 @@ class TestPoleGuyMechanics(unittest.TestCase):
             },
             "guy_wire_spec": {
                 "size_sqmm": 95.0,
-                "rts_kg": 8528.0,
-                "unit_weight_kg_m": 0.764,
+                "rts_kg": 6322.0,
+                "unit_weight_kg_m": 0.74,
                 "required_sf": 2.0
             },
             "calculation_method": "elastic",
